@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#F8F6F2" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="PANAVICH" />
+  <title>PANAVICH — Consulta de Precios</title>
+
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Encabezado y buscador fijos arriba -->
+    <header class="top-section">
+      <div class="header-bar">
+        <div class="brand">
+          <h1 class="brand-title">PANAVICH</h1>
+          <div class="sync-status" id="syncStatus" aria-live="polite">
+            <span class="status-dot" id="statusDot"></span>
+            <span class="status-text" id="statusText">Sincronizado</span>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          class="icon-btn"
+          id="refreshBtn"
+          aria-label="Actualizar precios desde Google Sheets"
+          title="Actualizar precios"
+        >
+          <svg class="refresh-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+            <path d="M3 3v5h5" />
+            <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16" />
+            <path d="M16 16h5v5" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Barra de búsqueda -->
+      <div class="search-wrapper">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8" />
+          <path d="m21 21-4.3-4.3" />
+        </svg>
+
+        <input
+          type="search"
+          id="searchInput"
+          class="search-input"
+          placeholder="Buscar producto (ej. coca, pan, leche)..."
+          autocomplete="off"
+          autocorrect="off"
+          autocapitalize="off"
+          spellcheck="false"
+          enterkeyhint="search"
+        />
+
+        <button
+          type="button"
+          id="clearBtn"
+          class="clear-btn hidden"
+          aria-label="Limpiar búsqueda"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 6 6 18" />
+            <path d="m6 6 12 12" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Lista continua de resultados -->
+    <main class="results-container" id="resultsContainer">
+      <div class="results-card" id="resultsList" role="list">
+        <!-- Generado dinámicamente por app.js -->
+      </div>
+
+      <div class="empty-state hidden" id="emptyState">
+        <p class="empty-title">No se encontraron productos</p>
+        <p class="empty-subtitle">Revisa el nombre o prueba con otra palabra.</p>
+      </div>
+    </main>
+
+    <!-- Barra inferior de filtros (se oculta al abrir el teclado) -->
+    <nav class="filter-bar" id="filterBar" aria-label="Filtrar por categoría">
+      <div class="filter-scroll" id="filterScroll">
+        <!-- Chips generados con tus categorías -->
+      </div>
+    </nav>
+  </div>
+
+  <!-- Motor de búsqueda tolerante a errores -->
+  <script src="https://cdn.jsdelivr.net/npm/fuse.js@7.0.0/dist/fuse.min.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

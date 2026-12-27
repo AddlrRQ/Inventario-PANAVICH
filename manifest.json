@@ -1,0 +1,19 @@
+{
+  "name": "PANAVICH — Precios",
+  "short_name": "PANAVICH",
+  "description": "Consulta rápida de precios de panadería y abarrotes PANAVICH.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F8F6F2",
+  "theme_color": "#F8F6F2",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
